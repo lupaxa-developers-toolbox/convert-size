@@ -17,13 +17,7 @@ from .constants import (
 from .lookup import resolve_unit
 
 
-def name_in_family(
-    unit: str,
-    byte_codes: tuple[str, ...],
-    byte_names: tuple[str, ...],
-    bit_codes: tuple[str, ...],
-    bit_names: tuple[str, ...],
-) -> str:
+def name_in_family(unit: str, byte_codes: tuple[str, ...], byte_names: tuple[str, ...], bit_codes: tuple[str, ...], bit_names: tuple[str, ...]) -> str:
     """Return the full name for *unit* in the byte, nibble, or bit tables."""
     index, kind = resolve_unit(unit, byte_codes, bit_codes, SIZE_CODES_NIBBLE)
     if kind == "bit":
@@ -51,13 +45,7 @@ def get_name_from_code_iec(unit: str) -> str:
     ValueError
         If *unit* is not a valid IEC code.
     """
-    return name_in_family(
-        unit,
-        SIZE_CODES_IEC,
-        SIZE_NAMES_IEC,
-        SIZE_CODES_IEC_BITS,
-        SIZE_NAMES_IEC_BITS,
-    )
+    return name_in_family(unit, SIZE_CODES_IEC, SIZE_NAMES_IEC, SIZE_CODES_IEC_BITS, SIZE_NAMES_IEC_BITS)
 
 
 def get_name_from_code_si(unit: str) -> str:
@@ -78,13 +66,7 @@ def get_name_from_code_si(unit: str) -> str:
     ValueError
         If *unit* is not a valid SI code.
     """
-    return name_in_family(
-        unit,
-        SIZE_CODES_SI,
-        SIZE_NAMES_SI,
-        SIZE_CODES_SI_BITS,
-        SIZE_NAMES_SI_BITS,
-    )
+    return name_in_family(unit, SIZE_CODES_SI, SIZE_NAMES_SI, SIZE_CODES_SI_BITS, SIZE_NAMES_SI_BITS)
 
 
 def get_name_from_code(unit: str, si_units: bool = False) -> str:

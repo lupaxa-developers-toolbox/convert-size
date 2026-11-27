@@ -2,18 +2,7 @@
 
 from __future__ import annotations
 
-from .constants import (
-    BITS_PER_BIT,
-    BITS_PER_BYTE,
-    BITS_PER_NIBBLE,
-    IEC_SCALER,
-    SI_SCALER,
-    SIZE_CODES_IEC,
-    SIZE_CODES_IEC_BITS,
-    SIZE_CODES_NIBBLE,
-    SIZE_CODES_SI,
-    SIZE_CODES_SI_BITS,
-)
+from .constants import BITS_PER_BIT, BITS_PER_BYTE, BITS_PER_NIBBLE, IEC_SCALER, SI_SCALER, SIZE_CODES_IEC, SIZE_CODES_IEC_BITS, SIZE_CODES_NIBBLE, SIZE_CODES_SI, SIZE_CODES_SI_BITS
 from .lookup import UnitKind, resolve_unit
 
 BITS_FOR_KIND: dict[UnitKind, int] = {
@@ -23,12 +12,7 @@ BITS_FOR_KIND: dict[UnitKind, int] = {
 }
 
 
-def scale_size(
-    size: float,
-    scaler: int,
-    start_index: int,
-    end_index: int,
-) -> float:
+def scale_size(size: float, scaler: int, start_index: int, end_index: int) -> float:
     """Scale *size* from *start_index* to *end_index* using *scaler*."""
     if end_index > start_index:
         for _ in range(end_index - start_index):
@@ -39,30 +23,13 @@ def scale_size(
     return size
 
 
-def convert_in_family(
-    size: float,
-    start_unit: str,
-    end_unit: str,
-    scaler: int,
-    byte_codes: tuple[str, ...],
-    bit_codes: tuple[str, ...],
-) -> float:
+def convert_in_family(size: float, start_unit: str, end_unit: str, scaler: int, byte_codes: tuple[str, ...], bit_codes: tuple[str, ...]) -> float:
     """Convert *size* between byte, nibble, and bit units that share *scaler*."""
     if size == 0:
         return 0.0
 
-    start_index, start_kind = resolve_unit(
-        start_unit,
-        byte_codes,
-        bit_codes,
-        SIZE_CODES_NIBBLE,
-    )
-    end_index, end_kind = resolve_unit(
-        end_unit,
-        byte_codes,
-        bit_codes,
-        SIZE_CODES_NIBBLE,
-    )
+    start_index, start_kind = resolve_unit(start_unit, byte_codes, bit_codes, SIZE_CODES_NIBBLE)
+    end_index, end_kind = resolve_unit(end_unit, byte_codes, bit_codes, SIZE_CODES_NIBBLE)
 
     bits = size
     for _ in range(start_index):
@@ -96,14 +63,7 @@ def convert_size_iec(size: float, start_unit: str, end_unit: str) -> float:
     ValueError
         If either unit abbreviation is not a valid IEC code.
     """
-    return convert_in_family(
-        size,
-        start_unit,
-        end_unit,
-        IEC_SCALER,
-        SIZE_CODES_IEC,
-        SIZE_CODES_IEC_BITS,
-    )
+    return convert_in_family(size, start_unit, end_unit, IEC_SCALER, SIZE_CODES_IEC, SIZE_CODES_IEC_BITS)
 
 
 def convert_size_si(size: float, start_unit: str, end_unit: str) -> float:
@@ -128,22 +88,10 @@ def convert_size_si(size: float, start_unit: str, end_unit: str) -> float:
     ValueError
         If either unit abbreviation is not a valid SI code.
     """
-    return convert_in_family(
-        size,
-        start_unit,
-        end_unit,
-        SI_SCALER,
-        SIZE_CODES_SI,
-        SIZE_CODES_SI_BITS,
-    )
+    return convert_in_family(size, start_unit, end_unit, SI_SCALER, SIZE_CODES_SI, SIZE_CODES_SI_BITS)
 
 
-def convert_size(
-    size: float,
-    start_unit: str,
-    end_unit: str,
-    si_units: bool = False,
-) -> float:
+def convert_size(size: float, start_unit: str, end_unit: str, si_units: bool = False) -> float:
     """Convert *size* between IEC or SI units.
 
     Parameters

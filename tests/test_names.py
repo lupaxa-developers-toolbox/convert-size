@@ -4,11 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from lupaxa.convert_size import (
-    get_name_from_code,
-    get_name_from_code_iec,
-    get_name_from_code_si,
-)
+from lupaxa.convert_size import get_name_from_code, get_name_from_code_iec, get_name_from_code_si
 
 
 def test_iec_name_lookup() -> None:

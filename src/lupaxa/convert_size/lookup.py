@@ -41,12 +41,7 @@ def unit_index(unit: str, code_list: tuple[str, ...]) -> int:
     return index_of(unit, code_list)
 
 
-def resolve_unit(
-    unit: str,
-    byte_codes: tuple[str, ...],
-    bit_codes: tuple[str, ...],
-    nibble_codes: tuple[str, ...],
-) -> tuple[int, UnitKind]:
+def resolve_unit(unit: str, byte_codes: tuple[str, ...], bit_codes: tuple[str, ...], nibble_codes: tuple[str, ...]) -> tuple[int, UnitKind]:
     """Return ``(index, kind)`` for *unit*.
 
     Raises
